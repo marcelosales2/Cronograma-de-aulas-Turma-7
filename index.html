@@ -1228,6 +1228,324 @@ main {
   .class-reminder-card { padding: 21px 17px; border-radius: 19px; }
 }
 
+
+/* MATRIZ CURRICULAR & CRONOGRAMA POR MATÉRIA */
+.btn.matriz-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+}
+
+.matriz-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.matriz-stat-card {
+  background: var(--glass-strong);
+  border: 1.5px solid #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.matriz-stat-card .ms-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.matriz-stat-card .ms-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.matriz-stat-card .ms-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.matriz-group-block {
+  background: var(--glass-strong);
+  border: 2px solid #ffffff;
+  border-radius: 24px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.matriz-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.matriz-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.matriz-group-code {
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9px;
+}
+
+.matriz-group-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.matriz-group-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mg-pill {
+  background: #f1f5f9;
+  color: var(--navy);
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.mg-pill.done {
+  background: var(--emerald-soft);
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.mg-pill.rem {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.matriz-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.matriz-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 15px 16px 15px 19px;
+  box-shadow: 0 4px 12px rgba(15, 35, 60, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.matriz-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4.5px;
+  background: var(--blue);
+  border-radius: 0 5px 5px 0;
+}
+
+.matriz-card.status-done::before { background: var(--emerald); }
+.matriz-card.status-pending::before { background: #94a3b8; }
+
+.mc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mc-sigla {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.mc-status-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.mc-status-badge.done { background: var(--emerald-soft); color: #047857; }
+.mc-status-badge.progress { background: #eef5ff; color: #0066ff; }
+.mc-status-badge.pending { background: #f1f5f9; color: #475569; }
+
+.mc-title {
+  margin: 6px 0 4px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.mc-prof {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.mc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.mc-metric-item span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mc-metric-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 2px;
+}
+
+.mc-metric-item.done strong { color: #059669; }
+.mc-metric-item.rem strong { color: #d97706; }
+
+.mc-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mc-progress-track {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0066ff 0%, #10b981 100%);
+  border-radius: 999px;
+}
+
+.mc-progress-pct {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+  min-width: 38px;
+  text-align: right;
+}
+
+.mc-schedule-toggle {
+  width: 100%;
+  background: #f1f5f9;
+  color: var(--navy);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+
+.mc-schedule-toggle:hover {
+  background: #e2e8f0;
+}
+
+.mc-schedule-list {
+  margin-top: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mc-sched-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.mc-sched-row.past {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.mc-sched-row.future {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.mc-sched-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.mc-sched-row.past .mc-sched-badge { background: #dcfce7; color: #15803d; }
+.mc-sched-row.future .mc-sched-badge { background: #eef5ff; color: #0066ff; }
+
 </style>
 </head>
 <body>
@@ -1348,6 +1666,7 @@ main {
         <button class="btn" id="nextWeek">Próxima semana →</button>
         <button class="btn estagio-btn" id="openEstagioBtn">📋 Estágio</button>
         <button class="btn aniv-btn" id="openAnivBtn">🎂 Aniversariantes</button>
+        <button class="btn matriz-btn" id="openMatrizBtn">📚 Matriz &amp; Progresso</button>
       </div>
       <div class="right-controls">
         <input class="search" id="q" type="search" placeholder="Buscar disciplina, professor ou local...">
@@ -1414,6 +1733,34 @@ main {
       <input class="search" id="anivSearch" type="search" placeholder="Buscar aniversariante por nome ou data (ex: 22/11)...">
     </div>
     <div class="aniv-grid" id="anivGrid"></div>
+  </div>
+
+  <!-- VISÃO DE MATRIZ CURRICULAR E CRONOGRAMA POR MATÉRIA -->
+  <div id="matrizView" class="hidden">
+    <div class="estagio-header-bar">
+      <div class="estagio-title-box">
+        <h2>📚 Matriz Curricular &amp; Cronograma por Matéria — IP 1/2023</h2>
+        <p>Acompanhamento de períodos (1 período = 4h/a) concluídos até ontem, faltantes e datas agendadas por grupo de disciplina.</p>
+      </div>
+      <button class="btn back-btn" id="backFromMatrizBtn">← Voltar ao Cronograma Principal</button>
+    </div>
+
+    <div class="matriz-summary-bar" id="matrizSummaryBar"></div>
+
+    <div class="estagio-filters">
+      <select class="estagio-date-select" id="matrizGroupFilter">
+        <option value="ALL">Todos os grupos de disciplina</option>
+      </select>
+      <select class="estagio-date-select" id="matrizStatusFilter">
+        <option value="ALL">Todos os status</option>
+        <option value="IN_PROGRESS">Em andamento</option>
+        <option value="DONE">Concluídas (100%)</option>
+        <option value="PENDING">Não iniciadas (0%)</option>
+      </select>
+      <input class="search" id="matrizSearch" type="search" placeholder="Buscar matéria, sigla ou professor responsável...">
+    </div>
+
+    <div id="matrizContent"></div>
   </div>
 
   <div class="foot">ACADEPOL · Cronograma de Aulas · Turma 7E - PCSP-IP23, Boa Aula Pessoal!!!</div>
@@ -2109,6 +2456,7 @@ function setDashboardVisible(visible) {
 }
 
 function openEstagioView(filterDate = "ALL", filterTime = "ALL") {
+  if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(false);
   mainView.classList.add("hidden");
   if (typeof anivView !== "undefined" && anivView) anivView.classList.add("hidden");
@@ -2130,6 +2478,7 @@ function openEstagioView(filterDate = "ALL", filterTime = "ALL") {
 }
 
 function closeEstagioView() {
+  if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(true);
   estagioView.classList.add("hidden");
   if (typeof anivView !== "undefined" && anivView) anivView.classList.add("hidden");
@@ -2294,6 +2643,7 @@ function getTodayDDMM() {
 }
 
 function openAnivView() {
+  if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(false);
   mainView.classList.add("hidden");
   estagioView.classList.add("hidden");
@@ -2303,6 +2653,7 @@ function openAnivView() {
 }
 
 function closeAnivView() {
+  if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(true);
   anivView.classList.add("hidden");
   estagioView.classList.add("hidden");
@@ -2651,6 +3002,307 @@ function showUpcomingClassReminders() {
 
 showUpcomingClassReminders();
 showBirthdayPopupIfAny();
+
+// ==========================================
+// MATRIZ CURRICULAR & CRONOGRAMA POR MATÉRIA
+// Baseado na Matriz Curricular IP 1/2023 (1 período = 4h/a)
+// ==========================================
+const MATRIZ_CURRICULAR_DATA = [
+  // GRUPO 1
+  { groupId: "01", groupName: "1. Armamento, Tiro e Táticas de Confronto Armado", code: "1", sigla: "ARMTI", name: "Armamento, Tiro e Táticas de Confronto Armado", ch: 164, periods: 41, prof: "Edson Minoru Nakamura", matchKeys: ["armamento, tiro e táticas de confronto armado"] },
+  // GRUPO 2
+  { groupId: "02", groupName: "2. Atendimento a Vítimas de Violência Doméstica e Diversidade Sexual", code: "2", sigla: "VD", name: "Atendimento a Vítimas de Violência Doméstica e Crimes contra a Diversidade Sexual*", ch: 12, periods: 3, prof: "Júlio Gustavo Vieira Guebert", matchKeys: ["atendimento a vítimas de violência doméstica"] },
+  // GRUPO 3
+  { groupId: "03", groupName: "3. Defesa Pessoal Policial e Condicionamento Físico", code: "3", sigla: "CF", name: "Defesa Pessoal Policial e Condicionamento Físico", ch: 80, periods: 20, prof: "Alexandre Ferreira e Karin Dietrich Boquino", matchKeys: ["defesa pessoal policial e condicionamento físico"] },
+  // GRUPO 4
+  { groupId: "04", groupName: "4. Conduta Policial e Técnicas de Abordagem", code: "4", sigla: "CONDPOL", name: "Conduta Policial e Técnicas de Abordagem", ch: 60, periods: 15, prof: "Ricardo Fleck Martins Júnior", matchKeys: ["conduta policial e técnicas de abordagem"] },
+  // GRUPO 5 - CONDUTOR DE VEÍCULO DE EMERGÊNCIA
+  { groupId: "05", groupName: "5. Condutor de Veículo de Emergência (CVE — 50h/a · 12,5 per.)", code: "5.1", sigla: "D12CVELT", name: "CVE - Legislação de Trânsito", ch: 10, periods: 3, prof: "Edson Marino", matchKeys: ["cve - legislação de trânsito"] },
+  { groupId: "05", groupName: "5. Condutor de Veículo de Emergência (CVE — 50h/a · 12,5 per.)", code: "5.2", sigla: "D12CVEDD", name: "CVE - Direção Defensiva", ch: 15, periods: 4, prof: "Edson Marino", matchKeys: ["cve - direção defensiva"] },
+  { groupId: "05", groupName: "5. Condutor de Veículo de Emergência (CVE — 50h/a · 12,5 per.)", code: "5.3", sigla: "D12CVENPSMA", name: "CVE - Noções de Primeiros Socorros, Respeito ao Meio Ambiente e Convívio Social no Trânsito", ch: 10, periods: 3, prof: "Edson Marino", matchKeys: ["cve - noções de primeiros socorros"] },
+  { groupId: "05", groupName: "5. Condutor de Veículo de Emergência (CVE — 50h/a · 12,5 per.)", code: "5.4", sigla: "D12CVERI", name: "CVE - Relacionamento Interpessoal", ch: 15, periods: 4, prof: "Edson Marino", matchKeys: ["cve - relacionamento interpessoal"] },
+  // GRUPO 6 - CRIMINALÍSTICA E MEDICINA LEGAL
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.1", sigla: "CRFUND", name: "Conceitos Gerais de Criminalística", ch: 12, periods: 3, prof: "Mauro Renault Menezes", matchKeys: ["conceitos gerais de criminalística"] },
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.2", sigla: "CRELABT", name: "Exames Laboratoriais mais Frequentes (Toxicologia)", ch: 4, periods: 1, prof: "Mauro Renault Menezes", matchKeys: ["exames laboratoriais mais frequentes (toxicologia)"] },
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.3", sigla: "CRELABD", name: "Exames Laboratoriais mais Frequentes (DNA)", ch: 4, periods: 1, prof: "Mauro Renault Menezes", matchKeys: ["exames laboratoriais mais frequentes (dna)"] },
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.4", sigla: "CRELABB", name: "Exames Laboratoriais mais Frequentes (Balística)", ch: 4, periods: 1, prof: "Mauro Renault Menezes", matchKeys: ["exames laboratoriais mais frequentes (balística)"] },
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.5", sigla: "CRDOCUM", name: "Noções de Exames em Documentos", ch: 12, periods: 3, prof: "Mauro Renault Menezes", matchKeys: ["noções de exames em documentos"] },
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.6", sigla: "CRIDVEIC", name: "Noções de Identificação Veicular", ch: 12, periods: 3, prof: "Mauro Renault Menezes", matchKeys: ["noções de identificação veicular"] },
+  { groupId: "06", groupName: "6. Criminalística e Medicina Legal (CR/ML — 60h/a · 15 per.)", code: "6.7", sigla: "MEDLEG", name: "Medicina Legal", ch: 12, periods: 3, prof: "Victor Alexandre Percinio Gianvecchio", matchKeys: ["medicina legal"] },
+  // GRUPO 7 - DIREITO ADMINISTRATIVO DISCIPLINAR
+  { groupId: "07", groupName: "7. Direito Administrativo Disciplinar", code: "7", sigla: "DAD", name: "Direito Administrativo Disciplinar", ch: 28, periods: 7, prof: "Rosemeire Monteiro de Francisco Ibañez", matchKeys: ["direito administrativo disciplinar"] },
+  { groupId: "07", groupName: "7. Direito Administrativo Disciplinar", code: "7.1", sigla: "APRPART", name: "Aprendizagem Participativa*", ch: 12, periods: 3, prof: "Leolar Emilia de Souza", matchKeys: ["aprendizagem participativa"] },
+  // GRUPO 8 - DIREITOS HUMANOS
+  { groupId: "08", groupName: "8. Direitos Humanos", code: "8", sigla: "DIRHUM", name: "Direitos Humanos", ch: 24, periods: 6, prof: "Aurora Vicentim Themer", matchKeys: ["direitos humanos"] },
+  { groupId: "08", groupName: "8. Direitos Humanos", code: "8.1", sigla: "SJCGOS", name: "Sistema de Justiça Criminal sob a Ótica de Gênero e Orientação Sexual", ch: 8, periods: 2, prof: "Fernanda dos Santos Ueda", matchKeys: ["sistema de justiça criminal sob a ótica de gênero"] },
+  // GRUPO 9 - EXERCÍCIO DE POLÍCIA JUDICIÁRIA
+  { groupId: "09", groupName: "9. Exercício de Polícia Judiciária", code: "9", sigla: "EXPJ", name: "Exercício de Polícia Judiciária*", ch: 24, periods: 6, prof: "Márcia Heloísa Mendonça Ruiz", matchKeys: ["exercício de polícia judiciária"] },
+  // GRUPO 10 - GERENCIAMENTO DE CRISES
+  { groupId: "10", groupName: "10. Gerenciamento de Crises", code: "10", sigla: "GERCR", name: "Gerenciamento de Crises", ch: 24, periods: 6, prof: "Antonio Carlos Heib", matchKeys: ["gerenciamento de crises"], excludeKeys: ["exercício de gerenciamento de crises"] },
+  { groupId: "10", groupName: "10. Gerenciamento de Crises", code: "10.1", sigla: "GCPRT", name: "Exercício de Gerenciamento de Crises*", ch: 16, periods: 4, prof: "Aurora Vicentim Themer", matchKeys: ["exercício de gerenciamento de crises"] },
+  // GRUPO 11 A 15
+  { groupId: "11", groupName: "11. Gestão de Atendimento ao Público e Compliance", code: "11", sigla: "GAP", name: "Gestão de Atendimento ao Público e Compliance", ch: 12, periods: 3, prof: "Ana Paula de Bem Bittencourt Ribeiro", matchKeys: ["gestão de atendimento ao público e compliance"] },
+  { groupId: "12", groupName: "12. Ética Policial", code: "12", sigla: "ET", name: "Ética Policial", ch: 8, periods: 2, prof: "Juliana Buck Gianini", matchKeys: ["ética policial"] },
+  { groupId: "13", groupName: "13. História da Polícia Civil e Organização Policial", code: "13", sigla: "HISPOL", name: "História da Polícia Civil e Organização Policial", ch: 16, periods: 4, prof: "Ana Paula Batista Ramalho Soares", matchKeys: ["história da polícia civil e organização policial"] },
+  { groupId: "14", groupName: "14. Informática Policial", code: "14", sigla: "INFPOL", name: "Informática Policial", ch: 60, periods: 15, prof: "Luiz Fernando Zambrana Ortiz", matchKeys: ["informática policial"] },
+  { groupId: "15", groupName: "15. Inquérito Policial", code: "15", sigla: "INQT", name: "Inquérito Policial", ch: 24, periods: 6, prof: "Rafael Francisco Marcondes de Moraes", matchKeys: ["inquérito policial"] },
+  // GRUPO 16 - INTELIGÊNCIA POLICIAL
+  { groupId: "16", groupName: "16. Inteligência Policial", code: "16", sigla: "INTPOL", name: "Inteligência Policial", ch: 24, periods: 6, prof: "Paula Cristina Nunes de B. Scarance Fernandes", matchKeys: ["inteligência policial"], excludeKeys: ["exercício de inteligência policial"] },
+  { groupId: "16", groupName: "16. Inteligência Policial", code: "16.1", sigla: "EINTPOL", name: "Exercício de Inteligência Policial", ch: 8, periods: 2, prof: "Paula Cristina Nunes de B. Scarance Fernandes", matchKeys: ["exercício de inteligência policial"] },
+  // GRUPO 17 - INVESTIGAÇÃO POLICIAL
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.1", sigla: "FEMIN", name: "Feminicídio e Investigação Policial sob a Perspectiva de Gênero", ch: 12, periods: 3, prof: "Soraya Galesi", matchKeys: ["feminicídio e investigação policial"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.2", sigla: "RECOG", name: "Recognição Visuográfica de Local de Crime", ch: 4, periods: 1, prof: "Márcia Heloísa Mendonça Ruiz", matchKeys: ["recognição visuográfica de local de crime"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.3", sigla: "PJITGI", name: "Teoria Geral da Investigação*", ch: 28, periods: 6, prof: "Carlos Cesar Castiglioni", matchKeys: ["teoria geral da investigação"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.4", sigla: "PJIVSTP", name: "Investigação de Crimes contra a Vida, Dignidade Sexual e Tráfico de Pessoas", ch: 12, periods: 3, prof: "Carlos Cesar Castiglioni", matchKeys: ["investigação de crimes contra a vida"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.5", sigla: "PJIPATRI", name: "Investigação de Crimes contra o Patrimônio*", ch: 12, periods: 6, prof: "Carlos Cesar Castiglioni", matchKeys: ["investigação de crimes contra o patrimônio"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.6", sigla: "PJIDOLD", name: "Investigação de Crimes da Lei Antidrogas, Organizações Criminosas e Lavagem de Dinheiro", ch: 20, periods: 5, prof: "Carlos Cesar Castiglioni", matchKeys: ["investigação de crimes da lei antidrogas"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.7", sigla: "PJIELT", name: "Investigação de Crimes Eletrônicos", ch: 28, periods: 7, prof: "Carlos Cesar Castiglioni", matchKeys: ["investigação de crimes eletrônicos"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.8", sigla: "PJILABELT", name: "Laboratório de Apreensão de Dispositivos Eletrônicos", ch: 4, periods: 1, prof: "Carlos Cesar Castiglioni", matchKeys: ["laboratório de apreensão de dispositivos eletrônicos"] },
+  { groupId: "17", groupName: "17. Investigação Policial (INVPOL — 132h/a · 35 per.)", code: "17.9", sigla: "PJIAMB", name: "Investigação de Crimes contra o Meio Ambiente", ch: 12, periods: 3, prof: "Carlos Cesar Castiglioni", matchKeys: ["investigação de crimes contra o meio ambiente"] },
+  // GRUPO 18 - PAPILOSCOPIA
+  { groupId: "18", groupName: "18. Papiloscopia", code: "18", sigla: "PAPIL", name: "Papiloscopia", ch: 24, periods: 6, prof: "Marcio Palaia Lazzari", matchKeys: ["papiloscopia"] },
+  // GRUPO 19 - PROVAS DEPENDENTES DA MEMÓRIA
+  { groupId: "19", groupName: "19. Provas Dependentes da Memória (PDM — 36h/a · 9 per.)", code: "19.1", sigla: "ENTINV", name: "Entrevista Investigativa", ch: 12, periods: 3, prof: "Anderson Pires Giampaoli", matchKeys: ["entrevista investigativa"] },
+  { groupId: "19", groupName: "19. Provas Dependentes da Memória (PDM — 36h/a · 9 per.)", code: "19.2", sigla: "RECP", name: "Reconhecimento de Pessoas", ch: 8, periods: 2, prof: "Anderson Pires Giampaoli", matchKeys: ["reconhecimento de pessoas"] },
+  { groupId: "19", groupName: "19. Provas Dependentes da Memória (PDM — 36h/a · 9 per.)", code: "19.3", sigla: "DEPESP", name: "Depoimento Especial", ch: 16, periods: 4, prof: "Anderson Pires Giampaoli", matchKeys: ["depoimento especial"] },
+  // GRUPO 20 A 22
+  { groupId: "20", groupName: "20. Comunicação e Documentação Oficial na Polícia Civil", code: "20", sigla: "COMDOC", name: "Comunicação e Documentação Oficial na Polícia Civil", ch: 20, periods: 5, prof: "Osmar Guimarães Jr.", matchKeys: ["comunicação institucional e documentação oficial", "comunicação e documentação oficial"] },
+  { groupId: "21", groupName: "21. Socorros de Urgência", code: "21", sigla: "SOCUR", name: "Socorros de Urgência", ch: 16, periods: 4, prof: "Vladimir Alves dos Reis", matchKeys: ["socorros de urgência"] },
+  { groupId: "22", groupName: "22. Telecomunicações Policiais", code: "22", sigla: "TELECOM", name: "Telecomunicações Policiais", ch: 20, periods: 5, prof: "Maurício Correali", matchKeys: ["telecomunicações policiais"] },
+  // GRUPO 23 - PALESTRAS & ESTÁGIOS
+  { groupId: "23", groupName: "23. Palestras Institucionais & Estágio Supervisionado", code: "P.1", sigla: "RD", name: "Palestra: RIDAP", ch: 4, periods: 1, prof: "Aurora Vicentim Themer", matchKeys: ["ridap"] },
+  { groupId: "23", groupName: "23. Palestras Institucionais & Estágio Supervisionado", code: "P.2", sigla: "MO", name: "Palestra: Motivacional", ch: 4, periods: 1, prof: "Giselda Guimarães Rubio Castro", matchKeys: ["motivacional"] },
+  { groupId: "23", groupName: "23. Palestras Institucionais & Estágio Supervisionado", code: "P.3", sigla: "4.0", name: "Palestra: Polícia 4.0", ch: 4, periods: 1, prof: "Fernando Shimidt de Paula", matchKeys: ["polícia 4.0"] },
+  { groupId: "23", groupName: "23. Palestras Institucionais & Estágio Supervisionado", code: "P.4", sigla: "UA", name: "Palestra: Uso de Algemas", ch: 4, periods: 1, prof: "Fernanda Herbella Maia", matchKeys: ["uso de algemas"] },
+  { groupId: "23", groupName: "23. Palestras Institucionais & Estágio Supervisionado", code: "P.5", sigla: "RS", name: "Palestra: Portarias DGP 19/23 e 26/23 - Redes Sociais", ch: 4, periods: 1, prof: "Marcelo de Lima Lessa", matchKeys: ["portarias dgp", "redes sociais"] },
+  { groupId: "23", groupName: "23. Palestras Institucionais & Estágio Supervisionado", code: "EST", sigla: "ESTÁGIO", name: "Estágios (durante a formação técnico-profissional)*", ch: 40, periods: 10, prof: "Delegacias e Órgãos Policiais", matchKeys: ["estágio"] }
+];
+
+const matrizView = document.getElementById("matrizView");
+
+function openMatrizView() {
+  setDashboardVisible(false);
+  mainView.classList.add("hidden");
+  if (estagioView) estagioView.classList.add("hidden");
+  if (typeof anivView !== "undefined" && anivView) anivView.classList.add("hidden");
+  matrizView.classList.remove("hidden");
+
+  const groupSelect = document.getElementById("matrizGroupFilter");
+  if (groupSelect.options.length <= 1) {
+    const groupsMap = new Map();
+    MATRIZ_CURRICULAR_DATA.forEach(m => {
+      if (!groupsMap.has(m.groupId)) groupsMap.set(m.groupId, m.groupName);
+    });
+    groupsMap.forEach((gName, gId) => {
+      const opt = document.createElement("option");
+      opt.value = gId;
+      opt.textContent = gName;
+      groupSelect.appendChild(opt);
+    });
+  }
+
+  renderMatrizView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeMatrizView() {
+  setDashboardVisible(true);
+  matrizView.classList.add("hidden");
+  mainView.classList.remove("hidden");
+}
+
+function matchSubjectClasses(subjEntry) {
+  return DATA.filter(item => {
+    if (!item.subject || !item.time) return false;
+    const s = item.subject.trim().toLowerCase();
+    if (subjEntry.excludeKeys && subjEntry.excludeKeys.some(ex => s.includes(ex))) return false;
+    return subjEntry.matchKeys.some(k => s.includes(k));
+  }).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+}
+
+function renderMatrizView() {
+  const todayISO = reminderTodayISO();
+  const groupFilter = document.getElementById("matrizGroupFilter").value;
+  const statusFilter = document.getElementById("matrizStatusFilter").value;
+  const q = document.getElementById("matrizSearch").value.trim().toLowerCase();
+
+  let totalMatrizPeriods = 0;
+  let totalDonePeriods = 0;
+  let totalRemainingPeriods = 0;
+
+  const computed = MATRIZ_CURRICULAR_DATA.map(subj => {
+    const classes = matchSubjectClasses(subj);
+    const doneClasses = classes.filter(c => c.date < todayISO);
+
+    const concluded = doneClasses.length;
+    const totalTarget = subj.periods;
+    const missing = Math.max(0, totalTarget - concluded);
+    const pct = totalTarget > 0 ? Math.min(100, (concluded / totalTarget) * 100) : 0;
+
+    let status = "IN_PROGRESS";
+    if (concluded >= totalTarget) status = "DONE";
+    else if (concluded === 0) status = "PENDING";
+
+    totalMatrizPeriods += totalTarget;
+    totalDonePeriods += Math.min(concluded, totalTarget);
+    totalRemainingPeriods += missing;
+
+    return {
+      ...subj,
+      classes,
+      concluded,
+      missing,
+      pct,
+      status
+    };
+  });
+
+  const overallPct = totalMatrizPeriods > 0 ? ((totalDonePeriods / totalMatrizPeriods) * 100).toFixed(1).replace(".", ",") : "0,0";
+  document.getElementById("matrizSummaryBar").innerHTML = `
+    <div class="matriz-stat-card">
+      <div class="ms-label">Total na Matriz (Disciplinas + Palestras + Estágio)</div>
+      <div class="ms-val">${totalMatrizPeriods} períodos</div>
+      <div class="ms-sub">${totalMatrizPeriods * 4}h/a previstas (1 per. = 4h/a)</div>
+    </div>
+    <div class="matriz-stat-card">
+      <div class="ms-label">Períodos Concluídos (até ontem)</div>
+      <div class="ms-val" style="color:#059669;">${totalDonePeriods} períodos (${overallPct}%)</div>
+      <div class="ms-sub">${totalDonePeriods * 4}h/a já ministradas</div>
+    </div>
+    <div class="matriz-stat-card">
+      <div class="ms-label">Períodos Faltantes para Conclusão</div>
+      <div class="ms-val" style="color:#d97706;">${totalRemainingPeriods} períodos</div>
+      <div class="ms-sub">${totalRemainingPeriods * 4}h/a restantes</div>
+    </div>
+  `;
+
+  const filtered = computed.filter(item => {
+    if (groupFilter !== "ALL" && item.groupId !== groupFilter) return false;
+    if (statusFilter !== "ALL" && item.status !== statusFilter) return false;
+    if (q) {
+      const hay = `${item.name} ${item.sigla} ${item.prof} ${item.groupName}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const container = document.getElementById("matrizContent");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty"><strong>Nenhuma disciplina encontrada</strong>Ajuste os filtros de grupo, status ou busca.</div>`;
+    return;
+  }
+
+  const grouped = new Map();
+  filtered.forEach(item => {
+    if (!grouped.has(item.groupId)) {
+      grouped.set(item.groupId, { groupName: item.groupName, items: [] });
+    }
+    grouped.get(item.groupId).items.push(item);
+  });
+
+  let htmlOut = "";
+  grouped.forEach((grp, gId) => {
+    const grpTotal = grp.items.reduce((s, i) => s + i.periods, 0);
+    const grpDone = grp.items.reduce((s, i) => s + Math.min(i.concluded, i.periods), 0);
+    const grpMissing = grp.items.reduce((s, i) => s + i.missing, 0);
+
+    const cardsHtml = grp.items.map((item, idx) => {
+      const statusClass = item.status === "DONE" ? "status-done" : (item.status === "PENDING" ? "status-pending" : "");
+      const badgeClass = item.status === "DONE" ? "done" : (item.status === "PENDING" ? "pending" : "progress");
+      const badgeLabel = item.status === "DONE" ? "✅ Concluída" : (item.status === "PENDING" ? "⏳ A iniciar" : "📘 Em andamento");
+      const listId = `sched-${gId}-${idx}`;
+
+      const schedRows = item.classes.length
+        ? item.classes.map((c, cIdx) => {
+            const isPast = c.date < todayISO;
+            const profs = [c.teacher1, c.teacher2].filter(Boolean).join(" / ");
+            return `
+              <div class="mc-sched-row ${isPast ? "past" : "future"}">
+                <div>
+                  <strong>${cIdx + 1}º per.</strong> · ${formatBR(c.date)} (${c.day}) · ${escapeHtml(c.time)}
+                  ${profs ? `<div style="font-size:10.5px;opacity:0.85;">Prof.: ${escapeHtml(profs)}</div>` : ""}
+                </div>
+                <span class="mc-sched-badge">${isPast ? "Concluída" : "Agendada"}</span>
+              </div>
+            `;
+          }).join("")
+        : `<div style="font-size:11.5px;color:#64748b;padding:6px;text-align:center;">Aulas ainda não lançadas no cronograma semanal (ex.: palestras/bloco futuro).</div>`;
+
+      return `
+        <article class="matriz-card ${statusClass}">
+          <div>
+            <div class="mc-top">
+              <span class="mc-sigla">${escapeHtml(item.code)} · ${escapeHtml(item.sigla)} (${item.ch}h/a)</span>
+              <span class="mc-status-badge ${badgeClass}">${badgeLabel}</span>
+            </div>
+            <h4 class="mc-title">${escapeHtml(item.name)}</h4>
+            <div class="mc-prof">👨‍🏫 <strong>Resp. Matriz:</strong> ${escapeHtml(item.prof)}</div>
+          </div>
+
+          <div class="mc-metrics">
+            <div class="mc-metric-item">
+              <span>Total Matriz</span>
+              <strong>${item.periods} per.</strong>
+            </div>
+            <div class="mc-metric-item done">
+              <span>Concluídas</span>
+              <strong>${item.concluded} per.</strong>
+            </div>
+            <div class="mc-metric-item rem">
+              <span>Faltantes</span>
+              <strong>${item.missing} per.</strong>
+            </div>
+          </div>
+
+          <div class="mc-progress-wrap">
+            <div class="mc-progress-track">
+              <div class="mc-progress-fill" style="width:${item.pct.toFixed(1)}%;"></div>
+            </div>
+            <span class="mc-progress-pct">${item.pct.toFixed(0)}%</span>
+          </div>
+
+          <div>
+            <button type="button" class="mc-schedule-toggle" onclick="document.getElementById('${listId}').classList.toggle('hidden')">
+              <span>📅 Cronograma da matéria (${item.classes.length} período(s) agendado(s))</span>
+              <span>▾</span>
+            </button>
+            <div id="${listId}" class="mc-schedule-list hidden">
+              ${schedRows}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    htmlOut += `
+      <section class="matriz-group-block">
+        <div class="matriz-group-header">
+          <div class="matriz-group-title">
+            <span class="matriz-group-code">GRUPO ${escapeHtml(gId)}</span>
+            <h3 class="matriz-group-name">${escapeHtml(grp.groupName)}</h3>
+          </div>
+          <div class="matriz-group-stats">
+            <span class="mg-pill">Total: ${grpTotal} per. (${grpTotal * 4}h/a)</span>
+            <span class="mg-pill done">Concluídas: ${grpDone} per.</span>
+            <span class="mg-pill rem">Faltantes: ${grpMissing} per.</span>
+          </div>
+        </div>
+        <div class="matriz-subjects-grid">
+          ${cardsHtml}
+        </div>
+      </section>
+    `;
+  });
+
+  container.innerHTML = htmlOut;
+}
+
+document.getElementById("openMatrizBtn").addEventListener("click", openMatrizView);
+document.getElementById("backFromMatrizBtn").addEventListener("click", closeMatrizView);
+document.getElementById("matrizGroupFilter").addEventListener("change", renderMatrizView);
+document.getElementById("matrizStatusFilter").addEventListener("change", renderMatrizView);
+document.getElementById("matrizSearch").addEventListener("input", renderMatrizView);
+
 </script>
 </body>
 </html>
