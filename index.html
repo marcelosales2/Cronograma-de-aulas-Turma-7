@@ -1666,10 +1666,11 @@ main {
         <button class="btn" id="nextWeek">Próxima semana →</button>
         <button class="btn estagio-btn" id="openEstagioBtn">📋 Estágio</button>
         <button class="btn aniv-btn" id="openAnivBtn">🎂 Aniversariantes</button>
-        <button class="btn matriz-btn" id="openMatrizBtn">📚 Matriz &amp; Progresso</button>
+        <button class="btn matriz-btn" id="openMatrizBtn">📚 Disciplinas</button>
       </div>
       <div class="right-controls">
-        <input class="search" id="q" type="search" placeholder="Buscar disciplina, professor ou local...">
+        <input class="search" id="q" type="search" list="disciplinasList" autocomplete="off" placeholder="Buscar disciplina, professor ou local...">
+        <datalist id="disciplinasList"></datalist>
         <label class="datepick" for="chooseDate">
           ESCOLHER DATA
           <input id="chooseDate" type="date">
@@ -2217,6 +2218,11 @@ function formatBR(iso) {
   return `${d}/${m}/${y}`;
 }
 
+function formatBRDash(iso) {
+  const [y, m, d] = iso.split("-");
+  return `${d}-${m}-${y}`;
+}
+
 function addDays(date, days) {
   const d = new Date(date);
   d.setDate(d.getDate() + days);
@@ -2385,7 +2391,7 @@ function renderLessons() {
   DATA.forEach(item => {
     if (!item.subject) return;
     if (query) {
-      const hay = `${item.subject} ${item.teacher1} ${item.teacher2} ${item.location} ${item.notes} ${item.day} ${item.date}`.toLowerCase();
+      const hay = `${item.subject} ${item.teacher1} ${item.teacher2} ${item.location} ${item.notes} ${item.day} ${item.date} ${formatBRDash(item.date)} ${formatBR(item.date)}`.toLowerCase();
       if (!hay.includes(query)) return;
       const d = parseISO(item.date);
       const dayKey = WEEK_DAYS[d.getDay() === 0 ? 5 : d.getDay() - 1]?.key || item.day;
@@ -2421,7 +2427,7 @@ function renderLessons() {
           const teachers = [item.teacher1, item.teacher2].filter(Boolean).join(" / ");
           return `
             <article class="lesson ${isEstagio ? "is-estagio" : ""}" ${isEstagio ? `onclick="openEstagioView('${item.date}', '${item.time}')"` : ""}>
-              <div class="time">${escapeHtml(item.time || "Horário não informado")}${query ? ` · ${escapeHtml(item.date)}` : ""}</div>
+              <div class="time">${query ? `${escapeHtml(formatBRDash(item.date))} · ` : ""}${escapeHtml(item.time || "Horário não informado")}</div>
               <h2 class="lessonname">${escapeHtml(item.subject)}</h2>
               <div class="meta">
                 ${teachers ? `<span><strong>Prof.:</strong> ${escapeHtml(teachers)}</span>` : ""}
@@ -2596,6 +2602,35 @@ document.getElementById("estagioDateFilter").addEventListener("change", renderEs
 document.getElementById("estagioTimeFilter").addEventListener("change", renderEstagioCards);
 document.getElementById("estagioSearch").addEventListener("input", renderEstagioCards);
 
+function populateSearchSuggestions() {
+  const datalist = document.getElementById("disciplinasList");
+  if (!datalist) return;
+
+  const ignoredSubjects = new Set([
+    "não agendar aula",
+    "feriado/ ponto facultativo",
+    "término do curso"
+  ]);
+
+  const suggestions = new Set();
+
+  DATA.forEach(item => {
+    const subj = (item.subject || "").trim();
+    if (subj && !ignoredSubjects.has(subj.toLowerCase())) {
+      suggestions.add(subj);
+    }
+    if (item.teacher1 && item.teacher1.trim()) suggestions.add(item.teacher1.trim());
+    if (item.teacher2 && item.teacher2.trim()) suggestions.add(item.teacher2.trim());
+    if (item.location && item.location.trim()) suggestions.add(item.location.trim());
+  });
+
+  const sorted = [...suggestions].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  datalist.innerHTML = sorted
+    .map(val => `<option value="${escapeHtml(val)}"></option>`)
+    .join("");
+}
+
+populateSearchSuggestions();
 updateExecutiveDashboard();
 renderLessons();
 
