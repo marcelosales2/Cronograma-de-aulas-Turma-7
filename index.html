@@ -2341,7 +2341,8 @@ function isMeetingConcluded(item, nowDate = new Date()) {
     }
   }
 
-  const endDateTime = new Date(year, month - 1, day, endHour, endMin, 0, 0);
+  // Conclusão somente após 05 minutos do término da aula no dia correspondente
+  const endDateTime = new Date(year, month - 1, day, endHour, endMin + 5, 0, 0);
   return nowDate >= endDateTime;
 }
 
@@ -2499,19 +2500,13 @@ function getMeetingStats(lessonItem, referenceISO) {
   const currentNumber = index >= 0 ? index + 1 : 1;
 
   const now = new Date();
-  const completedCount = list.filter(x => {
-    if (lessonItem.date <= referenceISO) {
-      return isMeetingConcluded(x, now);
-    }
-    return x.date <= lessonItem.date;
-  }).length;
-  const concluidos = Math.min(currentNumber, completedCount);
-  const restantes = Math.max(0, total - concluidos);
-  const pct = Math.round((concluidos / total) * 100);
+  const concluded = list.filter(x => isMeetingConcluded(x, now)).length;
+  const restantes = Math.max(0, total - concluded);
+  const pct = Math.round((concluded / total) * 100);
 
   return {
     currentNumber,
-    concluidos,
+    concluidos: concluded,
     restantes,
     total,
     pct
