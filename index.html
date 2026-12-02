@@ -2470,8 +2470,8 @@ function getTimeSortValue(timeStr) {
 const SUBJECT_MEETINGS_MAP = (() => {
   const map = new Map();
   const validItems = DATA.filter(item => {
-    const s = (item.subject || "").trim();
-    return s && s.toLowerCase() !== "não agendar aula";
+    const s = (item.subject || "").trim().toLowerCase();
+    return s && s !== "não agendar aula" && s !== "feriado/ ponto facultativo";
   });
 
   validItems.sort((a, b) => {
