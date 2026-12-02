@@ -1672,13 +1672,13 @@ main {
       <div class="kpi-card kpi-emerald">
         <div class="kpi-label">Progresso Geral do CFP</div>
         <div class="kpi-value" id="kpiProgressPct">0,0%</div>
-        <div class="kpi-sub" id="kpiProgressSub">0 de 0 períodos concluídos</div>
+        <div class="kpi-sub" id="kpiProgressSub">0 de 0 encontros concluídos</div>
       </div>
 
       <div class="kpi-card">
         <div class="kpi-label">Aulas Aplicadas (até ontem)</div>
         <div class="kpi-value" id="kpiAppliedClasses">0 aulas</div>
-        <div class="kpi-sub" id="kpiAppliedRest">Restam 0 períodos no cronograma</div>
+        <div class="kpi-sub" id="kpiAppliedRest">Restam 0 encontros no cronograma</div>
       </div>
 
       <div class="kpi-card kpi-navy">
@@ -2415,20 +2415,20 @@ function updateExecutiveDashboard() {
   const fmtHours = (h) => Number.isInteger(h) ? `${h}h` : `${h.toFixed(1).replace(".", ",")}h`;
 
   document.getElementById("kpiProgressPct").textContent = pctFormatted;
-  document.getElementById("kpiProgressSub").textContent = `${appliedPeriods} de ${totalPeriods} períodos concluídos`;
+  document.getElementById("kpiProgressSub").textContent = `${appliedPeriods} de ${totalPeriods} encontros concluídos`;
 
-  document.getElementById("kpiAppliedClasses").textContent = `${appliedPeriods} períodos`;
-  document.getElementById("kpiAppliedRest").textContent = `Restam ${remainingPeriods} períodos no cronograma`;
+  document.getElementById("kpiAppliedClasses").textContent = `${appliedPeriods} encontros`;
+  document.getElementById("kpiAppliedRest").textContent = `Restam ${remainingPeriods} encontros no cronograma`;
 
   document.getElementById("kpiAppliedHours").textContent = fmtHours(appliedClockHours);
   document.getElementById("kpiAppliedHoursAula").textContent = `${appliedHoursAula} horas-aula (45 min) ministradas`;
 
-  document.getElementById("kpiTotalRegistered").textContent = `${totalPeriods} períodos`;
+  document.getElementById("kpiTotalRegistered").textContent = `${totalPeriods} encontros`;
   document.getElementById("kpiTotalHours").textContent = `${fmtHours(totalClockHours)} relógio · ${totalHoursAula} horas-aula`;
 
   document.getElementById("timelineProgressFill").style.width = `${pct.toFixed(2)}%`;
   document.getElementById("timelineStatusText").innerHTML = `<strong>${pctFormatted}</strong> do cronograma concluído até o momento (${formatBR(todayISO)})`;
-  document.getElementById("msYesterday").textContent = `Períodos concluídos até agora: ${appliedPeriods} períodos`;
+  document.getElementById("msYesterday").textContent = `Encontros concluídos até agora: ${appliedPeriods} encontros`;
 
   if (nextClassItem) {
     document.getElementById("msNextClass").textContent = `Próxima atividade (${formatBR(nextClassItem.date)}): ${nextClassItem.subject}`;
