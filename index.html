@@ -2323,6 +2323,28 @@ function parseDurationHours(timeStr) {
   return diff > 0 ? diff : 3;
 }
 
+function isMeetingConcluded(item, nowDate = new Date()) {
+  if (!item || !item.date) return false;
+  const parts = item.date.split("-").map(Number);
+  if (parts.length !== 3) return false;
+
+  const [year, month, day] = parts;
+  let endHour = 23;
+  let endMin = 59;
+
+  if (item.time) {
+    const nums = item.time.match(/\d+(?:h\d+)?/g);
+    if (nums && nums.length >= 2) {
+      const endTok = nums[1].split("h");
+      endHour = parseInt(endTok[0], 10) || 0;
+      endMin = endTok[1] ? (parseInt(endTok[1], 10) || 0) : 0;
+    }
+  }
+
+  const endDateTime = new Date(year, month - 1, day, endHour, endMin, 0, 0);
+  return nowDate >= endDateTime;
+}
+
 function isRealClass(item) {
   const s = (item.subject || "").trim().toLowerCase();
   if (!s) return false;
@@ -2345,7 +2367,9 @@ function updateExecutiveDashboard() {
 
   const dashCutoffBadge = document.getElementById("dashCutoffBadge");
   if (dashCutoffBadge) {
-    dashCutoffBadge.textContent = `Corte consolidado: até ${formatBR(yesterdayISO)}`;
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    dashCutoffBadge.textContent = `Atualizado em: ${formatBR(todayISO)} às ${hh}:${mm}`;
   }
 
   const realClasses = DATA.filter(isRealClass);
@@ -2372,7 +2396,7 @@ function updateExecutiveDashboard() {
     const dur = parseDurationHours(item.time);
     totalClockHours += dur;
 
-    if (item.date <= yesterdayISO) {
+    if (isMeetingConcluded(item, now)) {
       appliedPeriods += 1;
       appliedClockHours += dur;
     } else if (!nextClassItem && item.date >= todayISO) {
@@ -2402,8 +2426,8 @@ function updateExecutiveDashboard() {
   document.getElementById("kpiTotalHours").textContent = `${fmtHours(totalClockHours)} relógio · ${totalHoursAula} horas-aula`;
 
   document.getElementById("timelineProgressFill").style.width = `${pct.toFixed(2)}%`;
-  document.getElementById("timelineStatusText").innerHTML = `<strong>${pctFormatted}</strong> do cronograma concluído até ${formatBR(yesterdayISO)}`;
-  document.getElementById("msYesterday").textContent = `Concluído até ontem (${formatBR(yesterdayISO)}): ${appliedPeriods} períodos`;
+  document.getElementById("timelineStatusText").innerHTML = `<strong>${pctFormatted}</strong> do cronograma concluído até o momento (${formatBR(todayISO)})`;
+  document.getElementById("msYesterday").textContent = `Períodos concluídos até agora: ${appliedPeriods} períodos`;
 
   if (nextClassItem) {
     document.getElementById("msNextClass").textContent = `Próxima atividade (${formatBR(nextClassItem.date)}): ${nextClassItem.subject}`;
@@ -2474,8 +2498,13 @@ function getMeetingStats(lessonItem, referenceISO) {
   );
   const currentNumber = index >= 0 ? index + 1 : 1;
 
-  const cutoffDate = lessonItem.date <= referenceISO ? referenceISO : lessonItem.date;
-  const completedCount = list.filter(x => x.date <= cutoffDate).length;
+  const now = new Date();
+  const completedCount = list.filter(x => {
+    if (lessonItem.date <= referenceISO) {
+      return isMeetingConcluded(x, now);
+    }
+    return x.date <= lessonItem.date;
+  }).length;
   const concluidos = Math.min(currentNumber, completedCount);
   const restantes = Math.max(0, total - concluidos);
   const pct = Math.round((concluidos / total) * 100);
@@ -3306,9 +3335,10 @@ function renderMatrizView() {
   let totalDonePeriods = 0;
   let totalRemainingPeriods = 0;
 
+  const now = new Date();
   const computed = MATRIZ_CURRICULAR_DATA.map(subj => {
     const classes = matchSubjectClasses(subj);
-    const doneClasses = classes.filter(c => c.date < todayISO);
+    const doneClasses = classes.filter(c => isMeetingConcluded(c, now));
 
     const concluded = doneClasses.length;
     const totalTarget = subj.periods;
@@ -3341,7 +3371,7 @@ function renderMatrizView() {
       <div class="ms-sub">${totalMatrizPeriods * 4}h/a previstas (1 enc. = 4h/a)</div>
     </div>
     <div class="matriz-stat-card">
-      <div class="ms-label">Encontros Concluídos (até ontem)</div>
+      <div class="ms-label">Encontros Concluídos (até o momento)</div>
       <div class="ms-val" style="color:#059669;">${totalDonePeriods} encontros (${overallPct}%)</div>
       <div class="ms-sub">${totalDonePeriods * 4}h/a já ministradas</div>
     </div>
@@ -3390,7 +3420,7 @@ function renderMatrizView() {
 
       const schedRows = item.classes.length
         ? item.classes.map((c, cIdx) => {
-            const isPast = c.date < todayISO;
+            const isPast = isMeetingConcluded(c, now);
             const profs = [c.teacher1, c.teacher2].filter(Boolean).join(" / ");
             return `
               <div class="mc-sched-row ${isPast ? "past" : "future"}">
@@ -3478,6 +3508,14 @@ document.getElementById("backFromMatrizBtn").addEventListener("click", closeMatr
 document.getElementById("matrizGroupFilter").addEventListener("change", renderMatrizView);
 document.getElementById("matrizStatusFilter").addEventListener("change", renderMatrizView);
 document.getElementById("matrizSearch").addEventListener("input", renderMatrizView);
+
+setInterval(() => {
+  updateExecutiveDashboard();
+  renderLessons();
+  if (typeof matrizView !== "undefined" && matrizView && !matrizView.classList.contains("hidden")) {
+    renderMatrizView();
+  }
+}, 60000);
 
 </script>
 </body>
