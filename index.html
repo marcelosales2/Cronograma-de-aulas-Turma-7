@@ -932,6 +932,134 @@ main {
   box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
 }
 
+/* LINKS ENFORCEMENT VIEW */
+.btn.le-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+}
+
+.le-notice {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-left: 5px solid var(--blue);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.le-notice strong {
+  color: #1d4ed8;
+}
+
+.le-category-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 22px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.le-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.le-card {
+  position: relative;
+  background: var(--glass-strong);
+  border: 1.5px solid #ffffff;
+  border-radius: 20px;
+  padding: 16px 18px 16px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.le-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(15, 35, 60, 0.15);
+}
+
+.le-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4.5px;
+  background: var(--blue);
+  border-radius: 0 5px 5px 0;
+}
+
+.le-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.le-platform {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+
+.le-system {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #047857;
+  background: var(--emerald-soft);
+  padding: 4px 9px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.le-desc {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.le-links-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.le-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 11px;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.le-link-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
 .aniv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1723,6 +1851,7 @@ main {
         <button class="btn estagio-btn" id="openEstagioBtn">📋 Estágio</button>
         <button class="btn aniv-btn" id="openAnivBtn">🎂 Aniversariantes</button>
         <button class="btn matriz-btn" id="openMatrizBtn">📚 Disciplinas</button>
+        <button class="btn le-btn" id="openLeBtn">🔗 Links Enforment</button>
       </div>
       <div class="right-controls">
         <input class="search" id="q" type="search" list="disciplinasList" autocomplete="off" placeholder="Buscar disciplina, professor ou local...">
@@ -1818,6 +1947,33 @@ main {
     </div>
 
     <div id="matrizContent"></div>
+  </div>
+
+  <!-- VISÃO DE LINKS LAW ENFORCEMENT -->
+  <div id="leView" class="hidden">
+    <div class="estagio-header-bar">
+      <div class="estagio-title-box">
+        <h2>🔗 Diretório de Portais Law Enforcement</h2>
+        <p>Canais oficiais para preservação de dados, quebra de sigilo telemático/bancário, remoção de conteúdo e pedidos emergenciais.</p>
+      </div>
+      <button class="btn back-btn" id="backFromLeBtn">← Voltar ao Cronograma Principal</button>
+    </div>
+
+    <div class="le-notice">
+      <strong>Requisitos Obrigatórios de Acesso:</strong> Todos os portais listados destinam-se exclusivamente à Polícia Judiciária, Ministério Público e Poder Judiciário. O credenciamento exige <strong>e-mail institucional oficial</strong> (ex.: <code>.gov.br</code>, <code>.mp.br</code>, <code>.jus.br</code>), documento funcional e, para fornecimento de conteúdo ou quebra de sigilo, <strong>ordem judicial válida</strong>.
+    </div>
+
+    <div class="estagio-filters">
+      <select class="estagio-date-select" id="leCategoryFilter">
+        <option value="ALL">Todas as categorias</option>
+        <option value="Big Techs, Mensageria e Redes Sociais">1. Big Techs, Mensageria e Redes Sociais</option>
+        <option value="Mobilidade, Delivery e E-Commerce">2. Mobilidade, Delivery e E-Commerce</option>
+        <option value="Sistema Financeiro e Telefonia (Brasil)">3. Sistema Financeiro e Telefonia (Brasil)</option>
+      </select>
+      <input class="search" id="leSearch" type="search" placeholder="Buscar plataforma, sistema (ex: LERS, SIRA, SISBAJUD, Vivo) ou finalidade...">
+    </div>
+
+    <div id="leContent"></div>
   </div>
 
   <div class="foot">ACADEPOL · Cronograma de Aulas · Turma 7E - PCSP-IP23, Boa Aula Pessoal!!!</div>
@@ -2627,6 +2783,7 @@ function setDashboardVisible(visible) {
 }
 
 function openEstagioView(filterDate = "ALL", filterTime = "ALL") {
+  if (typeof leView !== "undefined" && leView) leView.classList.add("hidden");
   if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(false);
   mainView.classList.add("hidden");
@@ -2649,6 +2806,7 @@ function openEstagioView(filterDate = "ALL", filterTime = "ALL") {
 }
 
 function closeEstagioView() {
+  if (typeof leView !== "undefined" && leView) leView.classList.add("hidden");
   if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(true);
   estagioView.classList.add("hidden");
@@ -2843,6 +3001,7 @@ function getTodayDDMM() {
 }
 
 function openAnivView() {
+  if (typeof leView !== "undefined" && leView) leView.classList.add("hidden");
   if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(false);
   mainView.classList.add("hidden");
@@ -2853,6 +3012,7 @@ function openAnivView() {
 }
 
 function closeAnivView() {
+  if (typeof leView !== "undefined" && leView) leView.classList.add("hidden");
   if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
   setDashboardVisible(true);
   anivView.classList.add("hidden");
@@ -3281,6 +3441,7 @@ const MATRIZ_CURRICULAR_DATA = [
 const matrizView = document.getElementById("matrizView");
 
 function openMatrizView() {
+  if (typeof leView !== "undefined" && leView) leView.classList.add("hidden");
   setDashboardVisible(false);
   mainView.classList.add("hidden");
   if (estagioView) estagioView.classList.add("hidden");
@@ -3306,6 +3467,7 @@ function openMatrizView() {
 }
 
 function closeMatrizView() {
+  if (typeof leView !== "undefined" && leView) leView.classList.add("hidden");
   setDashboardVisible(true);
   matrizView.classList.add("hidden");
   mainView.classList.remove("hidden");
@@ -3512,6 +3674,252 @@ setInterval(() => {
   }
 }, 60000);
 
+
+const LAW_ENFORCEMENT_DATA = [
+  // 1. Big Techs, Mensageria e Redes Sociais
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Meta (Facebook / Instagram)",
+    system: "Law Enforcement Online Request / Official Requests",
+    urls: [
+      { label: "Facebook Records", url: "https://www.facebook.com/records" },
+      { label: "Meta Official Requests", url: "https://officialrequests.meta.com/xreports/login/" }
+    ],
+    notes: "Preservação, dados cadastrais, registros de acesso e remoção/revisão de contas."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "WhatsApp",
+    system: "WhatsApp Law Enforcement Portal",
+    urls: [
+      { label: "Acessar Portal WhatsApp", url: "https://www.whatsapp.com/records/login" }
+    ],
+    notes: "Dados cadastrais, logs de conexão, preservação e pedidos emergenciais de risco de vida."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Google (YouTube, Gmail, Android)",
+    system: "LERS (Law Enforcement Request System)",
+    urls: [
+      { label: "Acessar Google LERS", url: "https://lers.google.com/" }
+    ],
+    notes: "Centraliza ofícios, ordens judiciais, localização (geofence/conta) e download de respostas."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Apple (iCloud, App Store)",
+    system: "Apple Law Enforcement Portal (LEP)",
+    urls: [
+      { label: "Acessar Apple LEP", url: "https://lep.apple.com/" }
+    ],
+    notes: "Dados de ID Apple, backups iCloud e registros de dispositivos."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Microsoft (Outlook, Teams, Xbox)",
+    system: "Microsoft Law Enforcement Portal",
+    urls: [
+      { label: "Acessar Microsoft Portal", url: "https://v2.leportal.microsoft.com/" }
+    ],
+    notes: "Requer conta Microsoft vinculada ao e-mail institucional para protocolo e download."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "TikTok / TikTok Shop",
+    system: "TikTok Law Enforcement Request Form",
+    urls: [
+      { label: "Formulário Oficial TikTok", url: "https://www.tiktok.com/legal/report/lawenforcementrequest" }
+    ],
+    notes: "Formulário oficial com seleção de país/agência e diretrizes em tiktok.com/legal/law-enforcement."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "X (antigo Twitter)",
+    system: "X Law Enforcement Request Portal",
+    urls: [
+      { label: "Acessar Portal X", url: "https://help.x.com/pt/forms/law-enforcement" }
+    ],
+    notes: "Pedidos de preservação, dados cadastrais/IP e remoção emergencial de conteúdo ilegal."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Snapchat",
+    system: "Snap Law Enforcement Site (LESS)",
+    urls: [
+      { label: "Acessar Snap LESS", url: "https://less.snapchat.com/" }
+    ],
+    notes: "Portal dedicado para preservação e cumprimento de ordens legais."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Discord / Coinbase / Outras",
+    system: "Kodex Global Network",
+    urls: [
+      { label: "Acessar Kodex Global", url: "https://www.kodexglobal.com/verified-requester" }
+    ],
+    notes: "Hub único utilizado por Discord, exchanges de criptoativos e fintechs para verificação policial."
+  },
+  {
+    category: "Big Techs, Mensageria e Redes Sociais",
+    platform: "Telegram",
+    system: "Atendimento via E-mail / Representação Legal",
+    urls: [
+      { label: "Diretrizes de Privacidade Telegram", url: "https://telegram.org/privacy" }
+    ],
+    notes: "Não possui portal LERS self-service. Ordens judiciais exigem envio formal conforme diretrizes de privacidade (fornece IP e telefone em crimes graves/termos de uso)."
+  },
+
+  // 2. Mobilidade, Delivery e E-Commerce
+  {
+    category: "Mobilidade, Delivery e E-Commerce",
+    platform: "iFood",
+    system: "SIRA (Sistema iFood de Resposta às Autoridades)",
+    urls: [
+      { label: "Acessar SIRA iFood", url: "https://sira.ifood.com.br/" }
+    ],
+    notes: "Dados de contas de clientes, entregadores, restaurantes e histórico de pedidos."
+  },
+  {
+    category: "Mobilidade, Delivery e E-Commerce",
+    platform: "99 (99Pop / 99Food)",
+    system: "LERT DIDI Global (Brasil)",
+    urls: [
+      { label: "Acessar Portal 99 / DiDi", url: "https://lert.didiglobal.com/BR/login" }
+    ],
+    notes: "Dados de passageiros, motoristas, trajetos e ocorrências em corridas."
+  },
+  {
+    category: "Mobilidade, Delivery e E-Commerce",
+    platform: "Uber",
+    system: "Public Safety Response Portal (LERT)",
+    urls: [
+      { label: "Acessar Portal Uber LERT", url: "https://lert.uber.com/s/?language=pt_BR" }
+    ],
+    notes: "Suporte a investigações, pedidos emergenciais 24/7 e cumprimento de decisões judiciais."
+  },
+  {
+    category: "Mobilidade, Delivery e E-Commerce",
+    platform: "Mercado Livre / Mercado Pago",
+    system: "Brand Protection / Canal Jurídico",
+    urls: [
+      { label: "Acessar Brand Protection", url: "https://brandprotection.mercadolivre.com.br/" }
+    ],
+    notes: "Para propriedade intelectual usa-se o BPP; quebras de sigilo bancário/cadastral tramitam via ofício judicial ao jurídico da plataforma ou SISBAJUD (Mercado Pago)."
+  },
+
+  // 3. Sistema Financeiro e Telefonia (Brasil)
+  {
+    category: "Sistema Financeiro e Telefonia (Brasil)",
+    platform: "Bancos e Fintechs (Geral)",
+    system: "SISBAJUD / CCS (CNJ e Banco Central)",
+    urls: [
+      { label: "Acessar SISBAJUD (CNJ)", url: "https://www.cnj.jus.br/sistemas/sisbajud/" }
+    ],
+    notes: "Instituições financeiras no Brasil não operam portais web abertos à polícia. Vínculos bancários (CCS), bloqueios e afastamento de sigilo ocorrem via SISBAJUD (Poder Judiciário) ou SIMBA (MP/Polícia)."
+  },
+  {
+    category: "Sistema Financeiro e Telefonia (Brasil)",
+    platform: "Vivo (Telefônica Brasil)",
+    system: "Portal Jud Vivo",
+    urls: [
+      { label: "Acessar Portal Jud Vivo", url: "https://portaljud.vivo.com.br/" }
+    ],
+    notes: "Acesso a dados cadastrais e cumprimento de ordens judiciais (cadastro habilitado via convênio com Tribunais/órgãos)."
+  },
+  {
+    category: "Sistema Financeiro e Telefonia (Brasil)",
+    platform: "TIM Brasil",
+    system: "Suntech InfoGuard TIM",
+    urls: [
+      { label: "Acessar InfoGuard TIM", url: "https://infoguard.timbrasil.com.br/" }
+    ],
+    notes: "Sistema eletrônico de recebimento e resposta de ofícios judiciais e policiais."
+  },
+  {
+    category: "Sistema Financeiro e Telefonia (Brasil)",
+    platform: "Claro Brasil",
+    system: "Vigia NG / Canal Extraprocessual TJ",
+    urls: [
+      { label: "Acessar Vigia NG Claro", url: "https://vigia.claro.com.br/" },
+      { label: "Canal Extraprocessual TJ", url: "https://atendchat.claro.com.br/extraprocessual/" }
+    ],
+    notes: "Plataforma Vigia NG para interceptação e quebra de sigilo; atendimento dedicado a Tribunais."
+  }
+];
+
+const leView = document.getElementById("leView");
+
+function openLeView() {
+  setDashboardVisible(false);
+  mainView.classList.add("hidden");
+  if (typeof estagioView !== "undefined" && estagioView) estagioView.classList.add("hidden");
+  if (typeof anivView !== "undefined" && anivView) anivView.classList.add("hidden");
+  if (typeof matrizView !== "undefined" && matrizView) matrizView.classList.add("hidden");
+  leView.classList.remove("hidden");
+  renderLawEnforcement();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeLeView() {
+  setDashboardVisible(true);
+  leView.classList.add("hidden");
+  mainView.classList.remove("hidden");
+}
+
+function renderLawEnforcement() {
+  const catFilter = document.getElementById("leCategoryFilter").value;
+  const q = document.getElementById("leSearch").value.trim().toLowerCase();
+  const container = document.getElementById("leContent");
+
+  const filtered = LAW_ENFORCEMENT_DATA.filter(item => {
+    if (catFilter !== "ALL" && item.category !== catFilter) return false;
+    if (q) {
+      const hay = `${item.category} ${item.platform} ${item.system} ${item.notes}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty"><strong>Nenhum portal encontrado</strong>Tente ajustar os filtros ou limpar o campo de busca.</div>`;
+    return;
+  }
+
+  const categories = [...new Set(filtered.map(i => i.category))];
+  container.innerHTML = categories.map((cat) => {
+    const items = filtered.filter(i => i.category === cat);
+    const cardsHtml = items.map(item => `
+      <div class="le-card">
+        <div>
+          <div class="le-card-header">
+            <h3 class="le-platform">${item.platform}</h3>
+          </div>
+          <div style="margin: 8px 0;">
+            <span class="le-system">${item.system}</span>
+          </div>
+          <p class="le-desc">${item.notes}</p>
+        </div>
+        <div class="le-links-wrap">
+          ${item.urls.map(u => `
+            <a class="le-link-btn" href="${u.url}" target="_blank" rel="noopener noreferrer">
+              ↗ ${u.label}
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <h3 class="le-category-title">${cat}</h3>
+      <div class="le-grid">${cardsHtml}</div>
+    `;
+  }).join("");
+}
+
+document.getElementById("openLeBtn").addEventListener("click", openLeView);
+document.getElementById("backFromLeBtn").addEventListener("click", closeLeView);
+document.getElementById("leCategoryFilter").addEventListener("change", renderLawEnforcement);
+document.getElementById("leSearch").addEventListener("input", renderLawEnforcement);
 </script>
 </body>
 </html>
